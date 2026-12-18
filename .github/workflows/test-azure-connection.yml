@@ -1,0 +1,30 @@
+# This is a basic workflow to help you get started with Actions
+
+name: Test Azure Connection
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  test-connection:
+    runs-on: ubuntu-latest
+
+    environment: github-apim-deployment-dev
+
+    steps:
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Verify Azure Connection
+        run: az account show
+
+      - name: List APIM Instances
+        run: az apim list --output table
